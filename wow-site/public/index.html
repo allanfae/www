@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal de contas para servidor privado World of Warcraft The Burning Crusade 2.4.3.">
+  <title>Azeroth TBC - Portal do Reino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Ir para inicio">
+      <span class="brand-mark">TBC</span>
+      <span>
+        <strong data-server-name>Azeroth TBC</strong>
+        <small>Outland Gateway</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegacao principal">
+      <a href="#status">Status</a>
+      <a href="#como-jogar">Como jogar</a>
+      <a href="#conta">Conta</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero" id="conta" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <div class="portal-ring"></div>
+        <div class="portal-core"></div>
+        <div class="fel-crystal crystal-a"></div>
+        <div class="fel-crystal crystal-b"></div>
+        <div class="fel-crystal crystal-c"></div>
+      </div>
+
+      <div class="hero-content">
+        <h1 id="hero-title" class="sr-only">World of Warcraft The Burning Crusade</h1>
+        <img class="hero-logo" src="/assets/tbclogo.png" alt="World of Warcraft The Burning Crusade">
+        <p class="hero-copy">
+          Crie sua conta, entre no portal e acompanhe o reino em uma interface direta,
+          feita para jogador entrar no servidor sem procurar informacao espalhada.
+        </p>
+
+      </div>
+
+      <aside class="account-shell hero-account" aria-label="Painel de conta">
+        <div class="account-card">
+          <div class="tabs" role="tablist" aria-label="Acoes de conta">
+            <button class="tab active" type="button" data-tab="register">Registro</button>
+            <button class="tab" type="button" data-tab="login">Login</button>
+            <button class="tab" type="button" data-tab="recovery">Senha</button>
+          </div>
+
+          <section class="form-panel active" id="tab-register">
+            <h2>Criar conta</h2>
+            <p>Use email real para recuperar a senha depois.</p>
+            <form data-form="register">
+              <label for="register-username">Nome da conta</label>
+              <input id="register-username" name="username" type="text" maxlength="16" autocomplete="username" required>
+
+              <label for="register-email">Email registrado</label>
+              <input id="register-email" name="email" type="email" autocomplete="email" required>
+
+              <label for="register-password">Senha</label>
+              <input id="register-password" name="password" type="password" minlength="6" maxlength="16" autocomplete="new-password" required>
+
+              <button class="btn btn-primary" type="submit">Criar conta</button>
+              <output class="form-message" aria-live="polite"></output>
+            </form>
+          </section>
+
+          <section class="form-panel" id="tab-login">
+            <h2>Entrar</h2>
+            <p>Confira sua sessao web com a mesma conta do jogo.</p>
+            <form data-form="login">
+              <label for="login-username">Nome da conta</label>
+              <input id="login-username" name="username" type="text" maxlength="16" autocomplete="username" required>
+
+              <label for="login-password">Senha</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+
+              <button class="btn btn-primary" type="submit">Entrar</button>
+              <output class="form-message" aria-live="polite"></output>
+            </form>
+
+            <div class="session-box" id="session-box" hidden>
+              <span>Sessao ativa</span>
+              <strong id="session-user"></strong>
+              <button class="btn btn-secondary" type="button" id="logout-button">Sair</button>
+            </div>
+          </section>
+
+          <section class="form-panel" id="tab-recovery">
+            <h2>Recuperar senha</h2>
+            <p>Nome da conta, email registrado e nova senha.</p>
+            <form data-form="recovery">
+              <label for="recovery-username">Nome da conta</label>
+              <input id="recovery-username" name="username" type="text" maxlength="16" autocomplete="username" required>
+
+              <label for="recovery-email">Email registrado</label>
+              <input id="recovery-email" name="email" type="email" autocomplete="email" required>
+
+              <label for="recovery-password">Nova senha</label>
+              <input id="recovery-password" name="password" type="password" minlength="6" maxlength="16" autocomplete="new-password" required>
+
+              <label for="recovery-confirm">Confirmar nova senha</label>
+              <input id="recovery-confirm" name="confirmPassword" type="password" minlength="6" maxlength="16" autocomplete="new-password" required>
+
+              <button class="btn btn-primary" type="submit">Alterar senha</button>
+              <output class="form-message" aria-live="polite"></output>
+            </form>
+          </section>
+
+          <div class="server-strip" id="status">
+            <div class="server-strip-header">
+              <span>Status do reino</span>
+              <strong id="status-label">Carregando</strong>
+            </div>
+            <dl class="realm-stats">
+              <div>
+                <dt>Realm</dt>
+                <dd id="realm-name">Aguardando DB</dd>
+              </div>
+              <div>
+                <dt>Contas</dt>
+                <dd id="total-accounts">0</dd>
+              </div>
+              <div>
+                <dt>Versao</dt>
+                <dd>TBC 2.4.3</dd>
+              </div>
+              <div>
+                <dt>Tipo</dt>
+                <dd>PvP</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="content-grid" aria-label="Informacoes do servidor">
+      <article class="section-block">
+        <p class="eyebrow">Experiencia</p>
+        <h2>Portal enxuto para o reino</h2>
+        <p>
+          Menos texto, mais acao: registro, login, recuperacao de senha e status do servidor
+          aparecem no topo para o jogador resolver tudo em poucos segundos.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature">
+            <span>01</span>
+            <strong>Registro via RA</strong>
+            <p>Cria a conta no emulador e grava email/expansao no banco realmd.</p>
+          </div>
+          <div class="feature">
+            <span>02</span>
+            <strong>Login web</strong>
+            <p>Valida o hash padrao MaNGOS/CMaNGOS e abre uma sessao segura no navegador.</p>
+          </div>
+          <div class="feature">
+            <span>03</span>
+            <strong>Senha recuperavel</strong>
+            <p>Altera senha informando nome da conta, email registrado e a nova senha.</p>
+          </div>
+          <div class="feature">
+            <span>04</span>
+            <strong>Estrutura limpa</strong>
+            <p>Frontend separado em HTML, CSS e JS, com backend Express simples de manter.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="play-steps" id="como-jogar" aria-labelledby="steps-title">
+      <div>
+        <p class="eyebrow">Comece agora</p>
+        <h2 id="steps-title">Como jogar</h2>
+      </div>
+
+      <ol>
+        <li>
+          <strong>Crie sua conta</strong>
+          <span>Registre um nome de conta, senha e email valido para recuperacao.</span>
+        </li>
+        <li>
+          <strong>Use cliente 2.4.3</strong>
+          <span>Entre com uma instalacao limpa do World of Warcraft The Burning Crusade.</span>
+        </li>
+        <li>
+          <strong>Faca login</strong>
+          <span>Use o nome da conta e senha criados no painel acima.</span>
+        </li>
+        <li>
+          <strong>Entre no reino</strong>
+          <span>Abra o jogo, faca login e escolha sua faccao em Outland.</span>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Projeto independente para servidor privado TBC.</span>
+    <span>World of Warcraft e Blizzard Entertainment sao marcas de seus respectivos proprietarios.</span>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
