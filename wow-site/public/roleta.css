@@ -1,0 +1,425 @@
+/* ============================================================
+   ROLETA — Azeroth TBC
+   Dark fantasy. Ouro, pedra, magia fel.
+   Importar após styles.css: <link rel="stylesheet" href="/roleta.css">
+   ============================================================ */
+
+:root {
+  --r-bg:         #07090f;
+  --r-panel:      #0d1219;
+  --r-border:     #1c2333;
+  --r-gold:       #c8972a;
+  --r-gold-lt:    #f0c060;
+  --r-gold-glow:  rgba(200,151,42,.4);
+  --r-common:     #c8c8c8;
+  --r-uncommon:   #1eff00;
+  --r-rare:       #0070dd;
+  --r-epic:       #a335ee;
+  --r-legendary:  #ff8000;
+  --r-track-h:    140px;
+  --r-card-w:     110px;
+  --r-gap:        10px;
+}
+
+/* ── page ── */
+.roleta-page {
+  background: var(--r-bg);
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* ── hero ── */
+.roleta-hero {
+  text-align: center;
+  padding: 64px 16px 40px;
+  position: relative;
+}
+
+.roleta-hero::after {
+  content: '';
+  display: block;
+  width: 180px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--r-gold), transparent);
+  margin: 20px auto 0;
+}
+
+.roleta-hero .eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: .75rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--r-gold);
+  margin-bottom: 10px;
+}
+
+.roleta-hero h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 900;
+  color: var(--r-gold-lt);
+  text-shadow: 0 0 40px var(--r-gold-glow);
+  margin-bottom: 10px;
+}
+
+.roleta-desc {
+  color: #8899aa;
+  font-size: 1rem;
+}
+
+.roleta-desc strong { color: var(--r-gold-lt); }
+
+/* ── track wrapper ── */
+.roleta-track-wrapper {
+  position: relative;
+  width: 100%;
+  height: var(--r-track-h);
+  overflow: hidden;
+  background: #080c13;
+  border-top: 1px solid var(--r-border);
+  border-bottom: 1px solid var(--r-border);
+  box-shadow:
+    inset 0 0 60px rgba(0,0,0,.7),
+    0 0 30px rgba(200,151,42,.08);
+}
+
+/* fade nas bordas */
+.roleta-track-wrapper::before,
+.roleta-track-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+.roleta-track-wrapper::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--r-bg), transparent);
+}
+.roleta-track-wrapper::after {
+  right: 0;
+  background: linear-gradient(-90deg, var(--r-bg), transparent);
+}
+
+/* ── track (faixa que desliza) ── */
+.roleta-track {
+  display: flex;
+  align-items: center;
+  gap: var(--r-gap);
+  height: 100%;
+  padding: 0 16px;
+  will-change: transform;
+}
+
+/* ── card individual ── */
+.track-card {
+  flex-shrink: 0;
+  width: var(--r-card-w);
+  height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--r-border);
+  background: var(--r-panel);
+  padding: 8px 4px;
+  transition: border-color .15s;
+}
+
+.track-card img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  border-radius: 4px;
+}
+
+.track-card span {
+  font-size: .65rem;
+  font-family: 'Cinzel', serif;
+  text-align: center;
+  line-height: 1.2;
+  max-width: 90px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* qualidade → borda e cor do nome */
+.track-card.quality-common   { border-color: #333; }
+.track-card.quality-common   span { color: var(--r-common); }
+.track-card.quality-uncommon { border-color: #1a5c00; }
+.track-card.quality-uncommon span { color: var(--r-uncommon); }
+.track-card.quality-rare     { border-color: #003d7a; }
+.track-card.quality-rare     span { color: var(--r-rare); }
+.track-card.quality-epic     { border-color: #5a1a8a; }
+.track-card.quality-epic     span { color: var(--r-epic); }
+.track-card.quality-legendary{ border-color: #7a3a00; box-shadow: 0 0 12px rgba(255,128,0,.25); }
+.track-card.quality-legendary span { color: var(--r-legendary); }
+
+/* ── ponteiro central ── */
+.roleta-pointer {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--r-card-w) + 8px);
+  border: 2px solid var(--r-gold);
+  border-radius: 6px;
+  box-shadow: 0 0 16px var(--r-gold-glow), inset 0 0 16px rgba(200,151,42,.06);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.roleta-pointer::before,
+.roleta-pointer::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+}
+.roleta-pointer::before {
+  top: -10px;
+  border-bottom: 10px solid var(--r-gold);
+}
+.roleta-pointer::after {
+  bottom: -10px;
+  border-top: 10px solid var(--r-gold);
+}
+
+/* ── controls ── */
+.roleta-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 32px 16px;
+  flex-wrap: wrap;
+}
+
+.roleta-balance {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Cinzel', serif;
+  font-size: .85rem;
+  color: #667;
+}
+
+.roleta-balance strong {
+  font-size: 1.4rem;
+  color: var(--r-gold-lt);
+}
+
+.roleta-cost {
+  font-size: .82rem;
+  color: #556;
+}
+.roleta-cost strong { color: var(--r-gold); }
+
+/* ── botão girar ── */
+#spin-btn {
+  font-family: 'Cinzel', serif;
+  font-size: .95rem;
+  letter-spacing: .1em;
+  padding: 14px 40px;
+  background: linear-gradient(135deg, #8a6010, var(--r-gold));
+  color: #0d0a00;
+  font-weight: 700;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 24px var(--r-gold-glow);
+  transition: opacity .2s, transform .1s, box-shadow .2s;
+}
+
+#spin-btn:hover:not(:disabled) {
+  opacity: .9;
+  transform: translateY(-1px);
+  box-shadow: 0 0 36px var(--r-gold-glow);
+}
+
+#spin-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+#spin-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ── resultado (overlay) ── */
+.roleta-result {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+  animation: fadeIn .25s ease;
+}
+
+.roleta-result[hidden] { display: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.result-card {
+  background: var(--r-panel);
+  border: 1px solid var(--r-border);
+  border-radius: 8px;
+  padding: 40px 48px;
+  text-align: center;
+  max-width: 340px;
+  width: 90%;
+  animation: popIn .3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+@keyframes popIn {
+  from { transform: scale(.8); opacity: 0; }
+  to   { transform: scale(1);  opacity: 1; }
+}
+
+/* borda colorida por qualidade */
+.result-card:has(.quality-common)    { border-color: #444; }
+.result-card:has(.quality-uncommon)  { border-color: var(--r-uncommon); box-shadow: 0 0 30px rgba(30,255,0,.15); }
+.result-card:has(.quality-rare)      { border-color: var(--r-rare);     box-shadow: 0 0 30px rgba(0,112,221,.2); }
+.result-card:has(.quality-epic)      { border-color: var(--r-epic);     box-shadow: 0 0 30px rgba(163,53,238,.25); }
+.result-card:has(.quality-legendary) { border-color: var(--r-legendary);box-shadow: 0 0 40px rgba(255,128,0,.35); }
+
+#result-icon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.result-quality {
+  font-family: 'Cinzel', serif;
+  font-size: .72rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.result-quality.quality-common    { color: var(--r-common); }
+.result-quality.quality-uncommon  { color: var(--r-uncommon); }
+.result-quality.quality-rare      { color: var(--r-rare); }
+.result-quality.quality-epic      { color: var(--r-epic); }
+.result-quality.quality-legendary { color: var(--r-legendary); }
+
+#result-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  color: var(--r-gold-lt);
+  margin-bottom: 8px;
+}
+
+#result-desc {
+  font-size: .9rem;
+  color: #778;
+  margin-bottom: 24px;
+}
+
+/* ── grade de itens ── */
+.roleta-items-grid {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+}
+
+.roleta-items-grid h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: var(--r-gold);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--r-border);
+}
+
+.items-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.item-card {
+  background: var(--r-panel);
+  border: 1px solid var(--r-border);
+  border-radius: 6px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  transition: border-color .2s, transform .2s;
+  cursor: default;
+}
+
+.item-card:hover { transform: translateY(-2px); }
+
+.item-card.quality-uncommon  { border-color: #1a5c0077; }
+.item-card.quality-uncommon:hover { border-color: var(--r-uncommon); }
+.item-card.quality-rare      { border-color: #003d7a77; }
+.item-card.quality-rare:hover     { border-color: var(--r-rare); }
+.item-card.quality-epic      { border-color: #5a1a8a77; }
+.item-card.quality-epic:hover     { border-color: var(--r-epic); }
+.item-card.quality-legendary { border-color: #7a3a0077; }
+.item-card.quality-legendary:hover{ border-color: var(--r-legendary); box-shadow: 0 0 16px rgba(255,128,0,.2); }
+
+.item-card img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  border-radius: 4px;
+}
+
+.item-card strong {
+  font-family: 'Cinzel', serif;
+  font-size: .72rem;
+  line-height: 1.3;
+}
+
+.item-card.quality-common    strong { color: var(--r-common); }
+.item-card.quality-uncommon  strong { color: var(--r-uncommon); }
+.item-card.quality-rare      strong { color: var(--r-rare); }
+.item-card.quality-epic      strong { color: var(--r-epic); }
+.item-card.quality-legendary strong { color: var(--r-legendary); }
+
+.item-quality {
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #445;
+}
+
+.item-chance {
+  font-size: .7rem;
+  color: var(--r-gold);
+  font-family: 'Cinzel', serif;
+}
+
+.item-card p {
+  font-size: .7rem;
+  color: #556;
+  line-height: 1.4;
+}
